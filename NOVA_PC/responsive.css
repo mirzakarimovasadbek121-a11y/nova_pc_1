@@ -1,0 +1,225 @@
+/* ============================================================
+   NotebookShop — Responsive Styles (Desktop, Laptop, Tablet, Mobile)
+   ============================================================ */
+
+@media (max-width: 1240px) {
+  .nav-search {
+    max-width: 210px;
+  }
+
+  .products-grid,
+  .showcase-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filters-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1080px) {
+  .nav-links,
+  .nav-search,
+  .auth-btn {
+    display: none;
+  }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .slide-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .slide-text p {
+    margin-inline: auto;
+  }
+
+  .slide-actions,
+  .slide-metrics {
+    justify-content: center;
+  }
+
+  .hero-frame {
+    max-width: 540px;
+    margin-inline: auto;
+  }
+
+  .hero-floating-card {
+    left: 14px;
+    bottom: 14px;
+    text-align: left;
+  }
+
+  .about-grid,
+  .contact-grid,
+  .detail-grid,
+  .checkout-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .top-bar-inner {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .products-grid,
+  .showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .products-grid.list-view .product-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .products-grid.list-view .product-image-frame {
+    width: 100%;
+  }
+
+  .filters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .deals-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .carousel-btn.prev { left: 10px; }
+  .carousel-btn.next { right: 10px; }
+}
+
+@media (max-width: 600px) {
+  .top-bar .divider,
+  .top-bar .rate-info {
+    display: none;
+  }
+
+  .top-bar-left {
+    font-size: 0.72rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .navbar-inner {
+    height: 66px;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    font-size: 1.18rem;
+  }
+
+  .brand-logo .logo-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .icon-btn,
+  .hamburger-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .carousel-slide {
+    padding: 36px 0 60px;
+  }
+
+  .hero-frame img {
+    height: 230px;
+  }
+
+  .slide-metrics {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .stats-grid,
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .products-grid,
+  .showcase-grid,
+  .filters-grid,
+  .form-row,
+  .detail-specs-table,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brands-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .countries-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cd-box {
+    min-width: 58px;
+    padding: 10px 8px;
+  }
+
+  .cd-box span {
+    font-size: 1.25rem;
+  }
+
+  .modal-dialog {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .detail-image-frame img {
+    height: 220px;
+  }
+
+  .footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 16px;
+    max-width: none;
+  }
+}

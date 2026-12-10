@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotebookShop — Premium Notebook Internet-Do‘koni</title>
+  <meta name="description" content="NotebookShop — 200+ original notebooklar, 20+ global brend va 22+ davlat mahsulotlari. Eng yaxshi narxlar, rasmiy kafolat va tezkor yetkazib berish." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="./stayle.css" />
+  <link rel="stylesheet" href="./responsive.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo">
+        <span class="logo-icon"><i class="fa-solid fa-laptop-code"></i></span>
+        <span class="logo-text">Notebook<span>Shop</span></span>
+      </div>
+      <div class="preloader-bar">
+        <div class="preloader-progress"></div>
+      </div>
+      <p class="preloader-caption">Premium notebooklar katalogi yuklanmoqda...</p>
+    </div>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span><i class="fa-solid fa-truck-fast"></i> O‘zbekiston bo‘ylab bepul yetkazib berish</span>
+        <span class="divider">|</span>
+        <span><i class="fa-solid fa-shield-halved"></i> 12–24 oylik rasmiy kafolat</span>
+      </div>
+      <div class="top-bar-right">
+        <span class="promo-pill"><i class="fa-solid fa-tag"></i> Promokod: <strong>NOTEBOOK10</strong> (-10%)</span>
+        <span class="rate-info" id="exchange-rate-label">1 USD = 12 850 so‘m</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#hero" class="brand-logo" id="logo">
+        <span class="logo-icon"><i class="fa-solid fa-laptop-code"></i></span>
+        <span class="logo-text">Notebook<span>Shop</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Asosiy navigatsiya">
+        <a href="#hero" class="nav-link active" data-section="hero">Bosh sahifa</a>
+        <a href="#catalog" class="nav-link" data-section="catalog">Notebooklar</a>
+        <a href="#brands-section" class="nav-link" data-section="brands-section">Brendlar</a>
+        <a href="#deals-section" class="nav-link" data-section="deals-section">Chegirmalar</a>
+        <a href="#about-section" class="nav-link" data-section="about-section">Biz haqimizda</a>
+        <a href="#contact-section" class="nav-link" data-section="contact-section">Aloqa</a>
+      </nav>
+
+      <div class="nav-search">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input
+          type="text"
+          id="nav-search-input"
+          placeholder="Notebook, brend, protsessor qidiring..."
+          autocomplete="off"
+          aria-label="Notebook qidirish"
+        />
+        <button type="button" id="nav-search-clear" class="search-clear hidden" aria-label="Qidiruvni tozalash">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="compare-nav-btn" title="Taqqoslash" aria-label="Mahsulotlarni taqqoslash">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <span class="badge" id="compare-count">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="wishlist-nav-btn" title="Sevimlilar" aria-label="Sevimli mahsulotlar">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="wishlist-count">0</span>
+        </button>
+
+        <button type="button" class="icon-btn cart-trigger" id="cart-nav-btn" title="Savatcha" aria-label="Savatchani ochish">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="badge badge-accent" id="cart-count">0</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-btn" id="theme-toggle" title="Tun/Kun rejimi" aria-label="Tun va kun rejimini almashtirish">
+          <i class="fa-solid fa-sun" id="theme-icon"></i>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm auth-btn" id="auth-open-btn">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Ro‘yxatdan o‘tish</span>
+        </button>
+
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Menyuni ochish" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="mobile-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="mobile-search-input" placeholder="Notebook qidirish..." />
+      </div>
+      <div class="mobile-links">
+        <a href="#hero" class="mobile-link">Bosh sahifa</a>
+        <a href="#catalog" class="mobile-link">Notebooklar</a>
+        <a href="#brands-section" class="mobile-link">Brendlar</a>
+        <a href="#deals-section" class="mobile-link">Chegirmalar</a>
+        <a href="#about-section" class="mobile-link">Biz haqimizda</a>
+        <a href="#contact-section" class="mobile-link">Aloqa</a>
+      </div>
+      <div class="mobile-menu-footer">
+        <button type="button" class="btn btn-primary w-full" id="mobile-auth-btn">
+          <i class="fa-solid fa-user-plus"></i> Ro‘yxatdan o‘tish
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Carousel -->
+    <section id="hero" class="hero-section">
+      <div class="hero-carousel" id="hero-carousel">
+        <div class="carousel-track" id="carousel-track">
+          <!-- Slide 1 -->
+          <div class="carousel-slide active" data-slide="0">
+            <div class="slide-bg slide-bg-1"></div>
+            <div class="container slide-content">
+              <div class="slide-text">
+                <span class="slide-tag"><i class="fa-solid fa-sparkles"></i> 2025–2026 Flagman Modellar</span>
+                <h1>Eng Yangi AI &amp; OLED <span>Notebooklar</span></h1>
+                <p>Intel Core Ultra, AMD Ryzen AI 9 va Apple M4 avlod protsessorlari bilan jihozlangan eng so‘nggi noutbuklar endi NotebookShop'da.</p>
+                <div class="slide-actions">
+                  <button type="button" class="btn btn-primary btn-lg hero-filter-btn" data-filter-type="new">
+                    <i class="fa-solid fa-bolt"></i> Yangi modellarni ko‘rish
+                  </button>
+                  <a href="#catalog" class="btn btn-outline btn-lg">Katalogni ochish</a>
+                </div>
+                <div class="slide-metrics">
+                  <div><strong>200+</strong><span>Noyob model</span></div>
+                  <div><strong>22+</strong><span>Davlat mahsuloti</span></div>
+                  <div><strong>100%</strong><span>Original kafolat</span></div>
+                </div>
+              </div>
+              <div class="slide-visual">
+                <div class="hero-frame">
+                  <img id="hero-img-0" src="" alt="Eng yangi OLED notebook" />
+                  <div class="hero-floating-card">
+                    <span class="floating-badge">YANGI AVLOD</span>
+                    <strong>ASUS Zenbook S 16 OLED</strong>
+                    <small>Ryzen AI 9 HX • 32GB • 1TB SSD</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-slide" data-slide="1">
+            <div class="slide-bg slide-bg-2"></div>
+            <div class="container slide-content">
+              <div class="slide-text">
+                <span class="slide-tag tag-gaming"><i class="fa-solid fa-gamepad"></i> Ekstremal Quvvat</span>
+                <h1>Pro Gaming <span>Notebooklar</span> RTX Seriyasi</h1>
+                <p>240Hz–360Hz ekranlar, NVIDIA GeForce RTX 4080/4090 videokartalar va suyuq metall sovutish tizimi bilan g‘alabaga erishing.</p>
+                <div class="slide-actions">
+                  <button type="button" class="btn btn-primary btn-lg hero-filter-btn" data-filter-type="category" data-filter-value="Gaming">
+                    <i class="fa-solid fa-fire"></i> Gaming modellarni ko‘rish
+                  </button>
+                  <button type="button" class="btn btn-outline btn-lg hero-filter-btn" data-filter-type="brand" data-filter-value="Alienware">
+                    Alienware &amp; ROG
+                  </button>
+                </div>
+                <div class="slide-metrics">
+                  <div><strong>RTX 4090</strong><span>16GB VRAM</span></div>
+                  <div><strong>360Hz</strong><span>QHD+ Displey</span></div>
+                  <div><strong>64GB</strong><span>DDR5 RAM</span></div>
+                </div>
+              </div>
+              <div class="slide-visual">
+                <div class="hero-frame">
+                  <img id="hero-img-1" src="" alt="Gaming RGB notebook" />
+                  <div class="hero-floating-card">
+                    <span class="floating-badge badge-fire">GAMING PRO</span>
+                    <strong>ASUS ROG Strix SCAR 18</strong>
+                    <small>Core i9-14900HX • RTX 4090 • 64GB</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-slide" data-slide="2">
+            <div class="slide-bg slide-bg-3"></div>
+            <div class="container slide-content">
+              <div class="slide-text">
+                <span class="slide-tag tag-apple"><i class="fa-brands fa-apple"></i> Apple Silicon Ekotizimi</span>
+                <h1>Apple <span>MacBook</span> Pro &amp; Air Modellari</h1>
+                <p>M3 va M4 Pro/Max chiplari, Liquid Retina XDR displey va 22 soatgacha batareya quvvati — dasturchilar va dizaynerlar tanlovi.</p>
+                <div class="slide-actions">
+                  <button type="button" class="btn btn-primary btn-lg hero-filter-btn" data-filter-type="brand" data-filter-value="Apple MacBook">
+                    <i class="fa-brands fa-apple"></i> MacBooklarni tanlash
+                  </button>
+                  <a href="#catalog" class="btn btn-outline btn-lg">Barcha narxlar</a>
+                </div>
+                <div class="slide-metrics">
+                  <div><strong>M4 Max</strong><span>16-yadroli CPU</span></div>
+                  <div><strong>22 soat</strong><span>Avtonom ish</span></div>
+                  <div><strong>AQSH</strong><span>Brend vatani</span></div>
+                </div>
+              </div>
+              <div class="slide-visual">
+                <div class="hero-frame">
+                  <img id="hero-img-2" src="" alt="Apple MacBook Pro" />
+                  <div class="hero-floating-card">
+                    <span class="floating-badge badge-apple">MACBOOK M4</span>
+                    <strong>MacBook Pro 16 M4 Max</strong>
+                    <small>48GB Unified • 2TB SSD • Space Black</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="carousel-slide" data-slide="3">
+            <div class="slide-bg slide-bg-4"></div>
+            <div class="container slide-content">
+              <div class="slide-text">
+                <span class="slide-tag tag-deal"><i class="fa-solid fa-percent"></i> Qaynoq Aksiyalar</span>
+                <h1>Chegirmadagi <span>Notebooklar</span> -30% gacha</h1>
+                <p>Har hafta tanlangan top modellarga maxsus chegirmalar, sovg‘alar va promokod orqali qo‘shimcha bonuslar!</p>
+                <div class="slide-actions">
+                  <button type="button" class="btn btn-primary btn-lg hero-filter-btn" data-filter-type="discount">
+                    <i class="fa-solid fa-tags"></i> Chegirmalarni ko‘rish
+                  </button>
+                  <a href="#deals-section" class="btn btn-outline btn-lg">Aksiya bo‘limi</a>
+                </div>
+                <div class="slide-metrics">
+                  <div><strong>-30%</strong><span>Chegirmalar</span></div>
+                  <div><strong>0%</strong><span>Muddatli to‘lov</span></div>
+                  <div><strong>Bepul</strong><span>Sumka + Sichqoncha</span></div>
+                </div>
+              </div>
+              <div class="slide-visual">
+                <div class="hero-frame">
+                  <img id="hero-img-3" src="" alt="Chegirmadagi notebook" />
+                  <div class="hero-floating-card">
+                    <span class="floating-badge badge-deal">-25% CHEGIRMA</span>
+                    <strong>Dell XPS 15 OLED Touch</strong>
+                    <small>Core i7 • RTX 4060 • 32GB • 1TB</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 5 -->
+          <div class="carousel-slide" data-slide="4">
+            <div class="slide-bg slide-bg-5"></div>
+            <div class="container slide-content">
+              <div class="slide-text">
+                <span class="slide-tag tag-premium"><i class="fa-solid fa-crown"></i> Biznes &amp; Premium Klass</span>
+                <h1>Premium <span>Ultrabook</span> &amp; Ish Stansiyalari</h1>
+                <p>Yaponiya, Germaniya, Shveytsariya va AQSH muhandisligining eng sara biznes va ultra-yengil noutbuklari bir joyda.</p>
+                <div class="slide-actions">
+                  <button type="button" class="btn btn-primary btn-lg hero-filter-btn" data-filter-type="category" data-filter-value="Ultrabook">
+                    <i class="fa-solid fa-gem"></i> Premium modellar
+                  </button>
+                  <a href="#countries-section" class="btn btn-outline btn-lg">Davlatlar bo‘yicha</a>
+                </div>
+                <div class="slide-metrics">
+                  <div><strong>980 g</strong><span>Eng yengil vazn</span></div>
+                  <div><strong>MIL-STD</strong><span>Harbiy standart</span></div>
+                  <div><strong>OLED 4K</strong><span>HDR Ranglar</span></div>
+                </div>
+              </div>
+              <div class="slide-visual">
+                <div class="hero-frame">
+                  <img id="hero-img-4" src="" alt="Premium ultrabook" />
+                  <div class="hero-floating-card">
+                    <span class="floating-badge badge-premium">PREMIUM</span>
+                    <strong>ThinkPad X1 Carbon Gen 12</strong>
+                    <small>Core Ultra 7 • 32GB • Karbon korpus</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="carousel-btn prev" id="carousel-prev" aria-label="Oldingi slayd">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" class="carousel-btn next" id="carousel-next" aria-label="Keyingi slayd">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="carousel-dots" id="carousel-dots" aria-label="Slayd ko‘rsatkichlari"></div>
+        <div class="carousel-progress"><div class="carousel-progress-bar" id="carousel-progress-bar"></div></div>
+      </div>
+    </section>
+
+    <!-- Features / Stats Strip -->
+    <section class="stats-strip reveal">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-laptop"></i></div>
+          <div>
+            <h3 id="stat-total-products">200</h3>
+            <p>Noyob notebook modellari</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-globe"></i></div>
+          <div>
+            <h3 id="stat-total-countries">22+</h3>
+            <p>Davlat mahsulotlari</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+          <div>
+            <h3 id="stat-total-brands">20+</h3>
+            <p>Global va mintaqaviy brendlar</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-headset"></i></div>
+          <div>
+            <h3>24/7</h3>
+            <p>Ekspert maslahat va servis</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section id="brands-section" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-subtitle"><i class="fa-solid fa-layer-group"></i> Rasmiy hamkor brendlar</span>
+            <h2 class="section-title">Mashhur Notebook <span>Brendlari</span></h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="reset-brand-filter">Barcha brendlar</button>
+        </div>
+        <div class="brands-grid" id="brands-grid"></div>
+      </div>
+    </section>
+
+    <!-- Countries Section -->
+    <section id="countries-section" class="section section-alt reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-subtitle"><i class="fa-solid fa-earth-americas"></i> Jahon bozori geografiyasi</span>
+            <h2 class="section-title">22+ Davlat Bo‘yicha <span>Notebooklar</span></h2>
+            <p class="section-desc">Har bir notebookda brendning haqiqiy kelib chiqish davlati hamda ishlab chiqarilgan/bozor davlati ko‘rsatilgan. Davlatni tanlab darhol filtrlang.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="reset-country-filter">Barcha davlatlar</button>
+        </div>
+        <div class="countries-grid" id="countries-grid"></div>
+      </div>
+    </section>
+
+    <!-- Bestsellers Section -->
+    <section id="bestsellers-section" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-subtitle"><i class="fa-solid fa-fire-flame-curved"></i> Mijozlar tanlovi</span>
+            <h2 class="section-title">Eng Ko‘p Sotilgan <span>Notebooklar</span></h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm quick-jump-btn" data-sort="rating">Hammasini ko‘rish <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="showcase-grid" id="bestsellers-grid"></div>
+      </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section id="new-arrivals-section" class="section section-alt reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-subtitle"><i class="fa-solid fa-wand-magic-sparkles"></i> Yangi kolleksiya</span>
+            <h2 class="section-title">Yangi Kelgan <span>Notebooklar</span></h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm quick-jump-btn" data-status="Yangi">Hammasini ko‘rish <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="showcase-grid" id="new-arrivals-grid"></div>
+      </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section id="deals-section" class="section reveal">
+      <div class="container">
+        <div class="deals-banner">
+          <div class="deals-banner-info">
+            <span class="deals-badge"><i class="fa-solid fa-bolt"></i> HAFTALIK QAYNOQ CHEGIRMALAR</span>
+            <h2>Tanlangan Modellarga 30% gacha Chegirma!</h2>
+            <p>Aksiya tugashiga qolgan vaqt:</p>
+          </div>
+          <div class="deals-countdown" id="deals-countdown">
+            <div class="cd-box"><span id="cd-days">03</span><small>Kun</small></div>
+            <div class="cd-box"><span id="cd-hours">14</span><small>Soat</small></div>
+            <div class="cd-box"><span id="cd-mins">45</span><small>Daqiqa</small></div>
+            <div class="cd-box"><span id="cd-secs">30</span><small>Soniya</small></div>
+          </div>
+        </div>
+        <div class="showcase-grid" id="deals-grid"></div>
+      </div>
+    </section>
+
+    <!-- Full Catalog & Filter Section -->
+    <section id="catalog" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-subtitle"><i class="fa-solid fa-sliders"></i> To‘liq ma'lumotlar bazasi</span>
+            <h2 class="section-title">Notebooklar <span>Katalogi</span></h2>
+          </div>
+          <div class="catalog-top-controls">
+            <span class="results-counter" id="results-counter">Yuklanmoqda...</span>
+            <div class="view-toggle">
+              <button type="button" class="view-btn active" id="view-grid-btn" title="Katak ko‘rinish" aria-label="Katak ko‘rinish">
+                <i class="fa-solid fa-grip"></i>
+              </button>
+              <button type="button" class="view-btn" id="view-list-btn" title="Ro‘yxat ko‘rinish" aria-label="Ro‘yxat ko‘rinish">
+                <i class="fa-solid fa-list"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="category-tabs">
+          <button type="button" class="cat-tab active" data-category="all"><i class="fa-solid fa-border-all"></i> Barchasi</button>
+          <button type="button" class="cat-tab" data-category="Gaming"><i class="fa-solid fa-gamepad"></i> Gaming</button>
+          <button type="button" class="cat-tab" data-category="Ultrabook"><i class="fa-solid fa-feather"></i> Ultrabook</button>
+          <button type="button" class="cat-tab" data-category="MacBook"><i class="fa-brands fa-apple"></i> MacBook</button>
+          <button type="button" class="cat-tab" data-category="Biznes"><i class="fa-solid fa-briefcase"></i> Biznes</button>
+          <button type="button" class="cat-tab" data-category="Workstation"><i class="fa-solid fa-microchip"></i> Workstation</button>
+          <button type="button" class="cat-tab" data-category="2-in-1"><i class="fa-solid fa-tablet-screen-button"></i> Transformer 2-in-1</button>
+          <button type="button" class="cat-tab" data-category="Talabalar uchun"><i class="fa-solid fa-graduation-cap"></i> Talabalar uchun</button>
+        </div>
+
+        <!-- Filters Panel -->
+        <div class="filters-panel">
+          <div class="filters-grid">
+            <div class="filter-group">
+              <label for="filter-search"><i class="fa-solid fa-magnifying-glass"></i> Qidiruv</label>
+              <input type="text" id="filter-search" placeholder="Nom, model, protsessor..." />
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-brand"><i class="fa-solid fa-tag"></i> Brend</label>
+              <select id="filter-brand">
+                <option value="all">Barcha brendlar</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-country"><i class="fa-solid fa-flag"></i> Davlat</label>
+              <select id="filter-country">
+                <option value="all">Barcha davlatlar</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-ram"><i class="fa-solid fa-memory"></i> RAM hajmi</label>
+              <select id="filter-ram">
+                <option value="all">Barcha RAM</option>
+                <option value="8">8 GB</option>
+                <option value="16">16 GB</option>
+                <option value="24">24 GB</option>
+                <option value="32">32 GB</option>
+                <option value="48">48 GB</option>
+                <option value="64">64 GB va yuqori</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-cpu"><i class="fa-solid fa-microchip"></i> Protsessor</label>
+              <select id="filter-cpu">
+                <option value="all">Barcha protsessorlar</option>
+                <option value="Apple">Apple M-seriya (M2/M3/M4)</option>
+                <option value="Intel Core Ultra">Intel Core Ultra</option>
+                <option value="Intel Core i9">Intel Core i9</option>
+                <option value="Intel Core i7">Intel Core i7</option>
+                <option value="Intel Core i5">Intel Core i5</option>
+                <option value="AMD Ryzen 9">AMD Ryzen 9 / AI 9</option>
+                <option value="AMD Ryzen 7">AMD Ryzen 7</option>
+                <option value="AMD Ryzen 5">AMD Ryzen 5</option>
+                <option value="Snapdragon">Qualcomm Snapdragon X</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-price"><i class="fa-solid fa-dollar-sign"></i> Narx oralig‘i</label>
+              <select id="filter-price">
+                <option value="all">Barcha narxlar</option>
+                <option value="0-600">$600 gacha</option>
+                <option value="600-1000">$600 – $1 000</option>
+                <option value="1000-1600">$1 000 – $1 600</option>
+                <option value="1600-2500">$1 600 – $2 500</option>
+                <option value="2500-99999">$2 500 dan yuqori</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-condition"><i class="fa-solid fa-circle-check"></i> Holati</label>
+              <select id="filter-condition">
+                <option value="all">Barcha holatlar</option>
+                <option value="Yangi">Yangi (Muhrlangan)</option>
+                <option value="Chegirmada">Chegirmada</option>
+                <option value="Open-Box Premium">Open-Box Premium</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-sort"><i class="fa-solid fa-arrow-up-wide-short"></i> Saralash</label>
+              <select id="filter-sort">
+                <option value="featured">Tavsiya etilgan</option>
+                <option value="price-asc">Arzonroqdan qimmatga</option>
+                <option value="price-desc">Qimmatroqdan arzonga</option>
+                <option value="rating-desc">Reytingi eng yuqori</option>
+                <option value="newest">Eng yangilari</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filters-footer">
+            <div class="active-filters" id="active-filters"></div>
+            <div class="filters-actions">
+              <label class="per-page-label">
+                Sahifada:
+                <select id="per-page-select">
+                  <option value="12">12 ta</option>
+                  <option value="24" selected>24 ta</option>
+                  <option value="36">36 ta</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="reset-all-filters">
+                <i class="fa-solid fa-rotate-left"></i> Filtrlarni tozalash
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="products-grid"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state hidden" id="catalog-empty">
+          <div class="empty-icon"><i class="fa-solid fa-laptop-file"></i></div>
+          <h3>Mos keladigan notebook topilmadi</h3>
+          <p>Qidiruv so‘zingizni o‘zgartirib ko‘ring yoki barcha filtrlarni tozalang.</p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">Filtrlarni tozalash</button>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-wrapper" id="pagination"></div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about-section" class="section reveal">
+      <div class="container about-grid">
+        <div class="about-content">
+          <span class="section-subtitle"><i class="fa-solid fa-building"></i> Kompaniya haqida</span>
+          <h2 class="section-title">Nega Aynan <span>NotebookShop</span>?</h2>
+          <p>NotebookShop — 2019-yildan buyon O‘zbekiston bozorida dunyoning 20 dan ortiq davlatidan keltirilgan original, sertifikatlangan noutbuklarni taqdim etib kelayotgan yetakchi texnologiya do‘koni.</p>
+          <div class="about-features">
+            <div class="about-feature-item">
+              <i class="fa-solid fa-certificate"></i>
+              <div>
+                <h4>100% Original Mahsulot</h4>
+                <p>Har bir notebook seriya raqami orqali ishlab chiqaruvchi saytida tekshiriladi.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              <div>
+                <h4>Rasmiy Servis Markazi</h4>
+                <p>12 oydan 24 oygacha rasmiy kafolat va bepul texnik diagnostika xizmati.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <i class="fa-solid fa-credit-card"></i>
+              <div>
+                <h4>Qulay To‘lov Turlari</h4>
+                <p>Naqd, Uzcard, Humo, Visa, Mastercard hamda 12 oygacha foizsiz muddatli to‘lov.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-cards">
+          <div class="about-stat-card gradient-card-1">
+            <span class="big-num">48,000+</span>
+            <p>Mamnun mijozlarimiz butun O‘zbekiston bo‘ylab</p>
+          </div>
+          <div class="about-stat-card gradient-card-2">
+            <span class="big-num">99.4%</span>
+            <p>Mijozlar tomonidan ijobiy baholangan buyurtmalar</p>
+          </div>
+          <div class="about-stat-card gradient-card-3">
+            <span class="big-num">2 soat</span>
+            <p>Toshkent shahri bo‘ylab tezkor ekspress yetkazib berish</p>
+          </div>
+          <div class="about-stat-card gradient-card-4">
+            <span class="big-num">22+</span>
+            <p>Davlatdan to‘g‘ridan-to‘g‘ri import tarmog‘i</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact-section" class="section section-alt reveal">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-subtitle"><i class="fa-solid fa-paper-plane"></i> Bog‘lanish</span>
+          <h2 class="section-title">Biz Bilan <span>Aloqa</span></h2>
+          <p>Notebook tanlashda yordam kerakmi? Tajribali mutaxassislarimiz sizga byudjet va vazifangizga mos ideal modelni tanlab berishadi.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="c-icon"><i class="fa-solid fa-location-dot"></i></span>
+              <div>
+                <strong>Bosh Do‘kon Manzili</strong>
+                <p>Toshkent sh., Amir Temur shoh ko‘chasi, 108-uy</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="c-icon"><i class="fa-solid fa-phone-volume"></i></span>
+              <div>
+                <strong>Aloqa Markazi</strong>
+                <p>+998 (71) 200-45-90 • +998 (90) 900-45-90</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="c-icon"><i class="fa-solid fa-envelope"></i></span>
+              <div>
+                <strong>Elektron Pochta</strong>
+                <p>info@notebookshop.uz • support@notebookshop.uz</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="c-icon"><i class="fa-solid fa-clock"></i></span>
+              <div>
+                <strong>Ish Vaqti</strong>
+                <p>Har kuni: 09:00 dan 22:00 gacha (dam olish kunlarisiz)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <h3>Xabar Yuborish</h3>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-name">Ismingiz</label>
+              <input type="text" id="contact-name" placeholder="Masalan: Sardorbek" required />
+            </div>
+            <div class="form-field">
+              <label for="contact-phone">Telefon raqamingiz</label>
+              <input type="tel" id="contact-phone" placeholder="+998 90 123 45 67" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="contact-subject">Mavzu</label>
+            <input type="text" id="contact-subject" placeholder="Notebook tanlash bo‘yicha maslahat" required />
+          </div>
+          <div class="form-field">
+            <label for="contact-message">Xabar matni</label>
+            <textarea id="contact-message" rows="4" placeholder="Qaysi vazifa yoki byudjet uchun notebook izlayapsiz?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">
+            <i class="fa-solid fa-paper-plane"></i> Xabarni yuborish
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="brand-logo">
+          <span class="logo-icon"><i class="fa-solid fa-laptop-code"></i></span>
+          <span class="logo-text">Notebook<span>Shop</span></span>
+        </a>
+        <p>O‘zbekistondagi eng yirik va ishonchli premium notebook internet-do‘koni. 20+ global brend va 22+ davlat mahsulotlari bir platformada.</p>
+        <div class="social-links">
+          <a href="#contact-section" class="social-btn" data-social="Telegram" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#contact-section" class="social-btn" data-social="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#contact-section" class="social-btn" data-social="YouTube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#contact-section" class="social-btn" data-social="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#contact-section" class="social-btn" data-social="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Katalog</h4>
+        <ul>
+          <li><a href="#catalog" class="footer-filter" data-cat="Gaming">Gaming notebooklar</a></li>
+          <li><a href="#catalog" class="footer-filter" data-cat="MacBook">Apple MacBook</a></li>
+          <li><a href="#catalog" class="footer-filter" data-cat="Ultrabook">Ultrabooklar</a></li>
+          <li><a href="#catalog" class="footer-filter" data-cat="Biznes">Biznes modellar</a></li>
+          <li><a href="#catalog" class="footer-filter" data-cat="Workstation">Workstation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Bo‘limlar</h4>
+        <ul>
+          <li><a href="#hero">Bosh sahifa</a></li>
+          <li><a href="#brands-section">Mashhur brendlar</a></li>
+          <li><a href="#countries-section">Davlatlar bo‘yicha</a></li>
+          <li><a href="#deals-section">Chegirmalar</a></li>
+          <li><a href="#about-section">Biz haqimizda</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Yangiliklarga obuna</h4>
+        <p class="footer-sub-text">Yangi kelgan modellar va maxsus chegirmalardan birinchi bo‘lib xabardor bo‘ling.</p>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <input type="email" id="newsletter-email" placeholder="Elektron pochtangiz..." required />
+          <button type="submit" aria-label="Obuna bo‘lish"><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <div class="payment-badges">
+          <span>UZCARD</span>
+          <span>HUMO</span>
+          <span>VISA</span>
+          <span>MASTERCARD</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 NotebookShop. Barcha huquqlar himoyalangan.</p>
+        <p>Premium E-Commerce Platforma • Sifat va Ishonch</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="cart-drawer" aria-hidden="true" aria-label="Savatcha">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-cart-shopping"></i> Savatcha (<span id="drawer-cart-count">0</span>)</h3>
+      <button type="button" class="close-btn" id="close-cart-btn" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body" id="cart-items-container"></div>
+    <div class="drawer-footer" id="cart-footer">
+      <div class="promo-row">
+        <input type="text" id="promo-input" placeholder="Promokod (masalan: NOTEBOOK10)" />
+        <button type="button" class="btn btn-outline btn-sm" id="apply-promo-btn">Qo‘llash</button>
+      </div>
+      <div class="cart-summary">
+        <div class="summary-line"><span>Mahsulotlar:</span><strong id="cart-subtotal-usd">$0</strong></div>
+        <div class="summary-line hidden" id="cart-discount-row"><span>Chegirma (NOTEBOOK10):</span><strong class="text-success" id="cart-discount-usd">-$0</strong></div>
+        <div class="summary-line total"><span>Jami (USD):</span><strong id="cart-total-usd">$0</strong></div>
+        <div class="summary-line sub-uzs"><span>Jami (So‘mda):</span><strong id="cart-total-uzs">0 so‘m</strong></div>
+      </div>
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="clear-cart-btn"><i class="fa-solid fa-trash"></i> Tozalash</button>
+        <button type="button" class="btn btn-primary w-full" id="checkout-open-btn"><i class="fa-solid fa-bag-shopping"></i> Buyurtma berish</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wishlist-drawer" aria-hidden="true" aria-label="Sevimlilar">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-heart"></i> Sevimlilar (<span id="drawer-wishlist-count">0</span>)</h3>
+      <button type="button" class="close-btn" id="close-wishlist-btn" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body" id="wishlist-items-container"></div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="product-modal" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <button type="button" class="modal-close" id="close-product-modal" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-backdrop" id="compare-modal" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+      <button type="button" class="modal-close" id="close-compare-modal" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header-simple">
+        <h3><i class="fa-solid fa-scale-balanced"></i> Notebooklarni Taqqoslash</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="clear-compare-btn">Ro‘yxatni tozalash</button>
+      </div>
+      <div id="compare-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Registration Modal -->
+  <div class="modal-backdrop" id="auth-modal" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" id="close-auth-modal" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-header">
+        <div class="auth-icon"><i class="fa-solid fa-user-shield"></i></div>
+        <h3>Ro‘yxatdan o‘tish</h3>
+        <p>NotebookShop a'zosi bo‘ling va maxsus chegirmalarga ega bo‘ling</p>
+      </div>
+      <form id="register-form" class="auth-form" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="reg-first-name">Ism *</label>
+            <input type="text" id="reg-first-name" placeholder="Ismingiz" />
+            <span class="field-error" id="err-first-name"></span>
+          </div>
+          <div class="form-field">
+            <label for="reg-last-name">Familiya *</label>
+            <input type="text" id="reg-last-name" placeholder="Familiyangiz" />
+            <span class="field-error" id="err-last-name"></span>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="reg-phone">Telefon raqami *</label>
+          <input type="tel" id="reg-phone" placeholder="+998 90 123 45 67" />
+          <span class="field-error" id="err-phone"></span>
+        </div>
+        <div class="form-field">
+          <label for="reg-email">Elektron pochta *</label>
+          <input type="email" id="reg-email" placeholder="example@mail.com" />
+          <span class="field-error" id="err-email"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="reg-password">Parol *</label>
+            <div class="password-wrap">
+              <input type="password" id="reg-password" placeholder="Kamida 6 ta belgi" />
+              <button type="button" class="toggle-pass" data-target="reg-password" aria-label="Parolni ko‘rsatish"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <span class="field-error" id="err-password"></span>
+          </div>
+          <div class="form-field">
+            <label for="reg-confirm-password">Parolni tasdiqlash *</label>
+            <div class="password-wrap">
+              <input type="password" id="reg-confirm-password" placeholder="Parolni qaytaring" />
+              <button type="button" class="toggle-pass" data-target="reg-confirm-password" aria-label="Parolni ko‘rsatish"><i class="fa-regular fa-eye"></i></button>
+            </div>
+            <span class="field-error" id="err-confirm-password"></span>
+          </div>
+        </div>
+        <div class="form-alert hidden" id="reg-form-alert"></div>
+        <button type="submit" class="btn btn-primary w-full btn-lg">
+          <i class="fa-solid fa-check-circle"></i> Ro‘yxatdan o‘tish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" id="close-checkout-modal" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header-simple">
+        <h3><i class="fa-solid fa-bag-shopping"></i> Buyurtmani Rasmiylashtirish</h3>
+      </div>
+      <div id="checkout-content">
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <div class="checkout-columns">
+            <div class="checkout-fields">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="order-name">To‘liq ism-sharif *</label>
+                  <input type="text" id="order-name" placeholder="Ism Familiya" />
+                  <span class="field-error" id="err-order-name"></span>
+                </div>
+                <div class="form-field">
+                  <label for="order-phone">Telefon raqami *</label>
+                  <input type="tel" id="order-phone" placeholder="+998 90 123 45 67" />
+                  <span class="field-error" id="err-order-phone"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="order-city">Shahar / Viloyat *</label>
+                  <select id="order-city">
+                    <option value="Toshkent">Toshkent shahri</option>
+                    <option value="Samarqand">Samarqand viloyati</option>
+                    <option value="Buxoro">Buxoro viloyati</option>
+                    <option value="Farg‘ona">Farg‘ona viloyati</option>
+                    <option value="Andijon">Andijon viloyati</option>
+                    <option value="Namangan">Namangan viloyati</option>
+                    <option value="Xorazm">Xorazm viloyati</option>
+                    <option value="Qashqadaryo">Qashqadaryo viloyati</option>
+                    <option value="Navoiy">Navoiy viloyati</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="order-payment">To‘lov usuli</label>
+                  <select id="order-payment">
+                    <option value="Uzcard / Humo">Uzcard / Humo karta</option>
+                    <option value="Visa / Mastercard">Visa / Mastercard</option>
+                    <option value="Naqd pul (yetkazganda)">Naqd pul (yetkazib berganda)</option>
+                    <option value="Muddatli to‘lov (0% / 12 oy)">Muddatli to‘lov (0% / 12 oy)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="order-address">Aniq manzil *</label>
+                <input type="text" id="order-address" placeholder="Ko‘cha, uy, xonadon raqami" />
+                <span class="field-error" id="err-order-address"></span>
+              </div>
+              <div class="form-field">
+                <label for="order-note">Qo‘shimcha izoh</label>
+                <textarea id="order-note" rows="2" placeholder="Yetkazib berish vaqti yoki qo‘shimcha talablar..."></textarea>
+              </div>
+            </div>
+            <div class="checkout-summary-box">
+              <h4>Buyurtma tarkibi</h4>
+              <div id="checkout-items-list" class="checkout-items-list"></div>
+              <div class="checkout-totals">
+                <div class="summary-line"><span>Yetkazib berish:</span><strong class="text-success">Bepul</strong></div>
+                <div class="summary-line total"><span>Jami (USD):</span><strong id="checkout-total-usd">$0</strong></div>
+                <div class="summary-line sub-uzs"><span>Jami (So‘m):</span><strong id="checkout-total-uzs">0 so‘m</strong></div>
+              </div>
+              <button type="submit" class="btn btn-primary w-full btn-lg">
+                <i class="fa-solid fa-check"></i> Buyurtmani tasdiqlash
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container & Scroll Top -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Yuqoriga qaytish">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="./script.js"></script>
+</body>
+</html>
